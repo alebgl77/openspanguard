@@ -4,7 +4,7 @@ Start with the [demo](README.md#try-the-demo). Useful first contributions includ
 
 ## Local checks
 
-Use Node.js 22 or 24 from the repository root:
+Use Node.js 22.x (22.15 or later) or Node.js 24 from the repository root:
 
 ```sh
 npm ci
