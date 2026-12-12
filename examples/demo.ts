@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { AlwaysOnSampler, BasicTracerProvider, SimpleSpanProcessor } from '@opentelemetry/sdk-trace-base';
+import { AlwaysOnSampler, TracerProvider, SimpleSpanProcessor } from '@opentelemetry/sdk-trace';
 import { OTLPTraceExporter } from '@opentelemetry/exporter-trace-otlp-http';
 import { buildServer } from '../src/server.js';
 import { loadConfig } from '../src/config.js';
@@ -13,7 +13,7 @@ const app = buildServer(loadConfig({
   OSG_OTLP_ENDPOINT: downstream.url,
   OSG_COHORTS: 'default,demo,canary',
 }));
-let provider: BasicTracerProvider | undefined;
+let provider: TracerProvider | undefined;
 try {
   const base = await app.listen({ host: '127.0.0.1', port: 0 });
   const original = fixture(1);
@@ -36,10 +36,11 @@ try {
   assert.equal(completed.text, 'Hello 🌍');
   assert.equal(completed.outputTokens, 2);
 
-  provider = new BasicTracerProvider({
+  const exporter = new OTLPTraceExporter({ url: `${base}/v1/traces` });
+  provider = new TracerProvider({
     // This synthetic fixture must be exported even when the host samples real traces.
     sampler: new AlwaysOnSampler(),
-    spanProcessors: [new SimpleSpanProcessor(new OTLPTraceExporter({ url: `${base}/v1/traces` }))],
+    spanProcessors: [new SimpleSpanProcessor({ exporter })],
   });
   const span = provider.getTracer('openspanguard-demo').startSpan('chat SDK-stream');
   span.setAttribute('gen_ai.operation.name', 'chat');

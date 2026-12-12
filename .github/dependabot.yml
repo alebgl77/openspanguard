@@ -5,6 +5,10 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # The trace SDK and exporter share a narrow API peer range.
+    groups:
+      opentelemetry:
+        patterns: ['@opentelemetry/*']
     # Runtime/type major migrations require manual review; retain minor/patch updates.
     ignore:
       - dependency-name: '@types/node'

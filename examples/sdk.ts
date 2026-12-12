@@ -1,14 +1,15 @@
-import { BasicTracerProvider, BatchSpanProcessor } from '@opentelemetry/sdk-trace-base';
+import { TracerProvider, BatchSpanProcessor } from '@opentelemetry/sdk-trace';
 import { OTLPTraceExporter } from '@opentelemetry/exporter-trace-otlp-http';
 import { annotateGeneration } from '../src/sdk.js';
 import { StreamAccumulator } from '../src/core/stream.js';
 
 // Use this exporter in your existing provider; do not register a second global provider.
-const provider = new BasicTracerProvider({
-  spanProcessors: [new BatchSpanProcessor(new OTLPTraceExporter({
-    url: process.env.OTEL_EXPORTER_OTLP_TRACES_ENDPOINT ?? 'http://127.0.0.1:4318/v1/traces',
-    headers: process.env.OSG_API_KEY ? { authorization: `Bearer ${process.env.OSG_API_KEY}` } : {},
-  }))],
+const exporter = new OTLPTraceExporter({
+  url: process.env.OTEL_EXPORTER_OTLP_TRACES_ENDPOINT ?? 'http://127.0.0.1:4318/v1/traces',
+  headers: process.env.OSG_API_KEY ? { authorization: `Bearer ${process.env.OSG_API_KEY}` } : {},
+});
+const provider = new TracerProvider({
+  spanProcessors: [new BatchSpanProcessor({ exporter })],
 });
 try {
   const span = provider.getTracer('example-agent').startSpan('chat example');
