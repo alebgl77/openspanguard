@@ -6,7 +6,7 @@ The demo's local SDK provider explicitly samples its synthetic span so an inheri
 
 ## Install or startup fails
 
-- Use Node.js 22 or 24; check `node --version` and `npm --version`.
+- Use Node.js 22.x (22.15 or later) or Node.js 24; check `node --version` and `npm --version`.
 - Run `npm ci` from the repository root, then `npm run build` before `npm start`.
 - If PowerShell blocks `npm.ps1`, use `npm.cmd ci`, `npm.cmd run build` and `npm.cmd run demo`. You do not need to change the machine execution policy.
 - `.env.example` is not loaded automatically. Set variables in the process environment or inject them through your deployment system. POSIX `export NAME=value` and PowerShell `$env:NAME = 'value'` are different syntaxes.

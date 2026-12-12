@@ -18,7 +18,7 @@ OpenSpanGuard ajoute des signaux de qualité à vos traces IA d'origine. Cette *
 
 ## Essayer la démo
 
-Avec Node.js 22 ou 24 et npm :
+Avec Node.js 22.x (22.15 minimum) ou Node.js 24 et npm :
 
 ```sh
 git clone https://github.com/alebgl77/openspanguard.git

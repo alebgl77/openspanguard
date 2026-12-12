@@ -26,7 +26,7 @@ Built for engineers operating instrumented AI applications. With a `BatchSpanPro
 
 ## Try the demo
 
-Use Node.js 22 or 24 and npm:
+Use Node.js 22.x (22.15 or later) or Node.js 24 and npm:
 
 ```sh
 git clone https://github.com/alebgl77/openspanguard.git
