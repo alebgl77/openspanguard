@@ -29,7 +29,7 @@
   "devDependencies": {
     "@opentelemetry/exporter-trace-otlp-http": "0.301.2",
     "@opentelemetry/sdk-trace": "3.1.1",
-    "@types/node": "22.20.7",
+    "@types/node": "22.20.8",
     "tsx": "4.23.15",
     "typescript": "7.0.2"
   }
